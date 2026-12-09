@@ -12,7 +12,6 @@ pianoglass:
   image:
     src: /images/no1-bar-9-needs-work.jpg
     alt: "The PianoGlass results card floating over my piano after a run of Ode to Joy. It says 69%, then \"Bar 9 needs work\" with a button to loop bars 8 to 10."
-    caption: Through the headset on December 5, after a run of Ode to Joy.
   next: a short tutorial for people trying it for the first time.
 sources:
   - "Robert A. Duke, Amy L. Simmons and Carla Davis Cash, “It's not how much; it's how: Characteristics of practice behavior and retention of performance skills,” <i>Journal of Research in Music Education</i> 56, no. 4 (2009): 310–321."
@@ -26,15 +25,14 @@ the first eight bars, and fall apart at bar 9. Then I'd go back to the top and
 try again.
 
 I didn't think much of it until I looked at the numbers. PianoGlass saves every
-attempt as a file: every note, when I played it and whether it was right. So I
-went back through all of them.
+attempt as a file: every note, when I played it and whether it was right.
 
 Between November 21 and December 3, I finished the song ten times. Bars 1 to 8
 averaged about 90%. Bars 9 to 16 averaged about 55%. And across every run I've
 saved, bar 9 had more mistakes than any other bar in the song.
 
 <figure class="chart">
-<svg viewBox="0 0 520 236" role="img" aria-labelledby="bars-cap">
+<svg viewBox="0 0 520 236" role="img" aria-label="Average accuracy for each bar of Midnight in Mondstadt over the ten finished runs. Bars 2 to 8 are around 90%. Bars 9 to 16 are around 55%. Bar 1 is a rest.">
 <line class="grid" x1="44" x2="512" y1="34.0" y2="34.0"/><text class="tick" x="36" y="38.0" text-anchor="end">100%</text>
 <line class="grid" x1="44" x2="512" y1="115.0" y2="115.0"/><text class="tick" x="36" y="119.0" text-anchor="end">50%</text>
 <line class="grid" x1="44" x2="512" y1="196.0" y2="196.0"/><text class="tick" x="36" y="200.0" text-anchor="end">0</text>
@@ -86,10 +84,7 @@ saved, bar 9 had more mistakes than any other bar in the song.
 <path class="late" d="M488.4,196 V123.7 Q488.4,119.7 492.4,119.7 H502.4 Q506.4,119.7 506.4,123.7 V196 Z"/>
 <text class="tick" x="497.4" y="216" text-anchor="middle">16</text>
 <rect class="hit" x="482.8" y="34" width="29.2" height="188"><title>Bar 16: 47% on average</title></rect>
-<text class="group" x="175.6" y="22" text-anchor="middle">about 90%</text>
-<text class="group" x="395.0" y="62.5" text-anchor="middle">about 55%</text>
 </svg>
-<figcaption id="bars-cap">How accurate each bar was, averaged over the ten times I finished the song between November 21 and December 3. Bar 1 is a rest.</figcaption>
 <table class="sr"><caption>Average accuracy for bars 1 to 16</caption><thead><tr><th>Bar</th><th>Accuracy</th></tr></thead><tbody><tr><td>1</td><td>rest</td></tr><tr><td>2</td><td>97%</td></tr><tr><td>3</td><td>89%</td></tr><tr><td>4</td><td>90%</td></tr><tr><td>5</td><td>92%</td></tr><tr><td>6</td><td>94%</td></tr><tr><td>7</td><td>88%</td></tr><tr><td>8</td><td>82%</td></tr><tr><td>9</td><td>48%</td></tr><tr><td>10</td><td>46%</td></tr><tr><td>11</td><td>70%</td></tr><tr><td>12</td><td>75%</td></tr><tr><td>13</td><td>54%</td></tr><tr><td>14</td><td>46%</td></tr><tr><td>15</td><td>53%</td></tr><tr><td>16</td><td>47%</td></tr></tbody></table>
 </figure>
 
