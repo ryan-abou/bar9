@@ -4,7 +4,6 @@ import Base from '../../layouts/Base.astro';
 import PianoGlassPanel from '../../components/PianoGlassPanel.astro';
 import Signup from '../../components/Signup.astro';
 import { getIssues, readingTime, type Issue } from '../../lib/issues';
-import { plan } from '../../data/plan';
 import { url, formatDate } from '../../site';
 
 export async function getStaticPaths() {
@@ -20,7 +19,6 @@ const sections = headings.filter((h) => h.depth === 2);
 
 const prevIssue = issues.find((i) => i.data.bar === data.bar - 1);
 const nextIssue = issues.find((i) => i.data.bar === data.bar + 1);
-const nextPlanned = plan.find((p) => p.bar === data.bar + 1);
 const tag = data.sample ? ' · sample' : data.status === 'draft' ? ' · draft' : '';
 ---
 <Base title={data.title} description={data.dek}>
@@ -102,12 +100,7 @@ const tag = data.sample ? ' · sample' : data.status === 'draft' ? ' · draft' :
               <span class="label">Previous</span>
               <a href={url(`/issues/${prevIssue.id}/`)}>{prevIssue.data.title}</a>
             </>
-          ) : (
-            <>
-              <span class="label">That's the first one</span>
-              <a href={url('/#issues')}>See every issue</a>
-            </>
-          )}
+          ) : null}
         </div>
         <div class="pn right">
           {nextIssue ? (
@@ -115,12 +108,12 @@ const tag = data.sample ? ' · sample' : data.status === 'draft' ? ' · draft' :
               <span class="label">Next</span>
               <a href={url(`/issues/${nextIssue.id}/`)}>{nextIssue.data.title}</a>
             </>
-          ) : nextPlanned ? (
+          ) : (
             <>
-              <span class="label">Coming in {nextPlanned.month}</span>
-              <span>{nextPlanned.title}</span>
+              <span class="label">Next</span>
+              <span>Coming soon</span>
             </>
-          ) : null}
+          )}
         </div>
       </div>
       <p class="all"><a class="backlink" href={url('/#issues')}><span aria-hidden="true">←</span> All issues</a></p>

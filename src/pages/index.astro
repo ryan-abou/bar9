@@ -9,8 +9,6 @@ import { SITE, url, formatDate, formatShortDate } from '../site';
 const issues = await getIssues();
 const latest = issues.at(-1);
 const newestFirst = issues.slice().reverse();
-const written = new Set(issues.map((i) => i.data.bar));
-const next = plan.find((p) => !written.has(p.bar));
 
 function tag(i: (typeof issues)[number]) {
   if (i.data.sample) return 'sample';
@@ -41,7 +39,7 @@ function tag(i: (typeof issues)[number]) {
       <section class="latest" aria-labelledby="latest-h">
         <h1 id="latest-h" class="title"><a class="quiet" href={url(`/issues/${latest.id}/`)}>{latest.data.title}</a></h1>
         <p class="dek">{latest.data.dek}</p>
-        <p class="meta">The newest one, No. {latest.data.bar} · {formatDate(latest.data.date)} · {readingTime(latest)}{tag(latest) && ` · ${tag(latest)}`}</p>
+        <p class="meta">No. {latest.data.bar} · {formatDate(latest.data.date)} · {readingTime(latest)}{tag(latest) && ` · ${tag(latest)}`}</p>
         <p class="opening">{opening(latest)}</p>
         <p class="read"><a href={url(`/issues/${latest.id}/`)}>Keep reading</a></p>
       </section>
@@ -60,7 +58,7 @@ function tag(i: (typeof issues)[number]) {
           </li>
         ))}
       </ol>
-      {next && <p class="next">Next, in {next.month}: {next.title}.</p>}
+      <p class="next">Next: coming soon.</p>
     </section>
   </div>
 
@@ -73,7 +71,6 @@ function tag(i: (typeof issues)[number]) {
       <h2 id="about-h" class="section-title">Why it's called {SITE.name}</h2>
       <div class="cols">
         <p>When you finish a song in PianoGlass, it goes through what you played bar by bar and tells you which one to work on. It'll say something like "Bar 9 needs work." I picked the name before I'd checked my own practice, and the bar I messed up most really was bar 9. That's what <a href={url('/issues/the-bar-i-kept-messing-up/')}>No. 1</a> is about.</p>
-        <p>Most issues are about the piano: where it came from and how people practice it. The last few paragraphs are always about what I changed in PianoGlass that month.</p>
       </div>
     </div>
   </section>
