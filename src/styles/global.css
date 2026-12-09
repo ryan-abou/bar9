@@ -209,3 +209,17 @@ figcaption { margin-top: 12px; font-style: italic; font-size: 16px; color: var(-
   .score > *, .score > .margin { grid-column: 1; }
   .prose .note { float: none; width: auto; margin: 0 0 10px; padding: 0; }
 }
+
+/* The per-bar chart in an issue: bars 1-8 in gray, the part that falls apart in ink. */
+.chart { margin: 32px 0; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .tick { font-family: var(--serif); font-size: 13px; fill: var(--gray); }
+.chart .group { font-family: var(--serif); font-size: 14px; font-style: italic; fill: var(--ink-2); }
+.chart .early { fill: #8f887b; }
+.chart .late { fill: var(--ink-2); }
+.chart .hit { fill: transparent; }
+.chart .hit:hover { fill: color-mix(in srgb, var(--ink) 5%, transparent); }
+.chart .loop path { stroke: var(--pencil); stroke-width: 1.8; stroke-linecap: round; }
+.chart figcaption { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--gray); }
+.chart .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
