@@ -122,6 +122,7 @@ const tag = data.sample ? ' · sample' : data.status === 'draft' ? ' · draft' :
 </Base>
 
 <script>
+  import { spring } from '../../lib/spring';
   // Underline the section you're reading in the contents list.
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.toc a[data-slug]'));
   const targets = links
@@ -134,15 +135,24 @@ const tag = data.sample ? ' · sample' : data.status === 'draft' ? ' · draft' :
       const line = window.innerHeight * 0.35;
       const current = targets.filter((t) => t.getBoundingClientRect().top < line).at(-1) ?? targets[0];
       links.forEach((a) => a.classList.toggle('active', a.dataset.slug === current.id));
-      // The pencil mark slides to the current entry (transitions.dev "tabs sliding", turned on its side).
+      // The pencil mark slides to the current entry on a spring, so scrolling quickly back and forth
+      // redirects it smoothly from wherever it is instead of restarting. With reduced motion it just moves.
       const on = links.find((a) => a.dataset.slug === current.id);
       if (mark && on) {
-        mark.style.transform = `translateY(${on.offsetTop}px)`;
-        mark.style.height = `${on.offsetHeight}px`;
+        if (!mark.classList.contains('ready') || still.matches) { top.set(on.offsetTop); tall.set(on.offsetHeight); }
+        else { top.go(on.offsetTop); tall.go(on.offsetHeight); }
         mark.classList.add('ready');
       }
     };
     const mark = document.querySelector<HTMLElement>('.toc-mark');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const paint = () => {
+      if (!mark) return;
+      mark.style.transform = `translateY(${top.x.toFixed(2)}px)`;
+      mark.style.height = `${Math.max(0, tall.x).toFixed(2)}px`;
+    };
+    const top = spring(0, paint).params(1, 0.3);
+    const tall = spring(0, paint).params(1, 0.3);
     window.addEventListener('scroll', () => {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
@@ -153,10 +163,15 @@ const tag = data.sample ? ' · sample' : data.status === 'draft' ? ' · draft' :
 <style>
   .head { padding-top: 64px; padding-bottom: 40px; }
   .stack { display: flex; flex-direction: column; gap: 20px; }
-  .backlink { align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-size: 17px; text-decoration: none; color: var(--gray); }
+  .backlink { align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-size: 1.0625rem; text-decoration: none; color: var(--gray); }
   .backlink span { transition: transform 0.2s ease; }
-  .backlink:hover { color: var(--ink); }
-  .backlink:hover span { transform: translateX(-4px); }
+  @media (hover: hover) {
+    .backlink:hover { color: var(--ink); }
+    .backlink:hover span { transform: translateX(-4px); }
+  }
+  .backlink:active { color: var(--ink); }
+  .backlink:active span { transform: translateX(-4px); transition-duration: 0.1s; }
+  @media (prefers-reduced-motion: reduce) { .backlink span { transition: none; } }
   .stack > .backlink { margin: -14px 0 -6px; }
   .all { margin: 28px 0 0; text-align: center; }
   .fig { padding-bottom: 32px; }
@@ -165,26 +180,26 @@ const tag = data.sample ? ' · sample' : data.status === 'draft' ? ' · draft' :
 
   .body { align-items: start; }
   .toc { position: sticky; top: 32px; align-self: start; padding-top: 52px; }
-  .toc-h { margin: 0 0 10px; font-size: 15px; font-style: italic; color: var(--gray); }
+  .toc-h { margin: 0 0 10px; font-size: 0.9375rem; font-style: italic; color: var(--gray); }
   .toc-list { position: relative; }
   .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
-  .toc a { display: flex; gap: 10px; padding: 6px 0 6px 14px; font-size: 15px; line-height: 1.35; color: var(--gray); text-decoration: none; transition: color var(--duration-fast); }
-  .toc a:hover { color: var(--ink); }
+  .toc a { display: flex; gap: 10px; padding: 6px 0 6px 14px; font-size: 0.9375rem; line-height: 1.35; color: var(--gray); text-decoration: none; transition: color var(--duration-fast); }
+  @media (hover: hover) { .toc a:hover { color: var(--ink); } }
+  .toc a:active { color: var(--ink); transition-duration: 0s; }
   .toc a.active { color: var(--ink); }
   .toc-mark { position: absolute; left: -1.5px; top: 0; width: 2px; height: 0; border-radius: 1px; background: var(--pencil); opacity: 0;
-    transition: transform var(--duration-fast) var(--ease-smooth-out), height var(--duration-fast) var(--ease-smooth-out), opacity var(--duration-quick); }
+    transition: opacity var(--duration-quick); }   /* position and height are moved by springs in the script */
   .toc-mark.ready { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { .toc-mark { transition: none; } }
 
   .panel { padding-top: 64px; padding-bottom: 72px; }
   .signup-row { padding-bottom: 56px; }
   .src { border-top: 1px solid var(--rule); padding-top: 24px; }
-  .src h2 { margin: 0 0 14px; font-family: var(--display); font-size: 24px; font-weight: 400; }
-  .src ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
+  .src h2 { margin: 0 0 14px; font-family: var(--display); font-size: 1.5rem; font-weight: 400; }
+  .src ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2); }
   .nextnav { padding-top: 24px; }
-  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 19px; line-height: 1.4; }
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 20px; border-top: 1px solid var(--rule); font-size: 1.1875rem; line-height: 1.4; }
   .pn { display: flex; flex-direction: column; gap: 4px; }
   .right { text-align: right; }
-  .label { font-size: 15px; font-style: italic; color: var(--gray); }
+  .label { font-size: 0.9375rem; font-style: italic; color: var(--gray); letter-spacing: 0.008em; }
   @media (max-width: 600px) { .row { grid-template-columns: minmax(0, 1fr); } .right { text-align: left; } }
 </style>

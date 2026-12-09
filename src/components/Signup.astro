@@ -77,7 +77,14 @@ const {
       }
       setTimeout(nudge, 900);
     };
-    input.addEventListener('input', () => box.classList.remove('error'));
+    input.addEventListener('input', () => {
+      if (box.classList.contains('error')) { box.classList.remove('error'); swapText(status, ''); }
+    });
+    // Check the address when the reader leaves the field, not only when they press Sign up.
+    input.addEventListener('blur', () => {
+      const v = input.value.trim();
+      if (v && !button.disabled && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) say("That doesn't look like an email address.", 'error');
+    });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = input.value.trim();
@@ -111,12 +118,12 @@ const {
 
 <style>
   .signup { padding: 28px 0 8px; border-top: 2px solid var(--ink); }
-  h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.15; }
-  .lede { margin: 0 0 18px; font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 560px; }
+  h2 { margin: 0 0 6px; font-family: var(--display); font-weight: 400; font-size: 1.875rem; line-height: 1.15; }
+  .lede { margin: 0 0 18px; font-size: 1.125rem; line-height: 1.55; color: var(--ink-2); max-width: 560px; }
   .signup-form { display: flex; flex-wrap: wrap; gap: 10px; max-width: 560px; }
   input {
     flex: 1 1 260px; min-width: 0; min-height: 48px; padding: 0 14px;
-    font: inherit; font-size: 18px; color: var(--ink);
+    font: inherit; font-size: 1.125rem; color: var(--ink);
     background: #fbf9f4; border: 1px solid var(--staff); border-radius: 4px;
   }
   input::placeholder { color: #8f887c; }
@@ -124,14 +131,18 @@ const {
   input { transition: border-color var(--duration-quick) ease-out; }
   .error input { border-color: var(--pencil); outline-color: var(--pencil); }
   button {
-    min-height: 48px; padding: 0 22px; font: inherit; font-size: 18px;
+    min-height: 48px; padding: 0 22px; font: inherit; font-size: 1.125rem;
     color: var(--paper); background: var(--ink); border: 0; border-radius: 4px; cursor: pointer;
   }
-  button:hover { background: #000; }
+  @media (hover: hover) { button:hover { background: #000; } }
+  /* The press shows the moment it lands, then lets go a little slower. */
+  button { transition: transform 0.16s var(--ease-smooth-out), background 0.15s; }
+  button:active { transform: scale(0.97); background: #000; transition-duration: 0.1s, 0s; }
+  @media (prefers-reduced-motion: reduce) { button:active { transform: none; } }
   button:disabled { opacity: 0.6; cursor: wait; }
-  .status { margin: 12px 0 0; min-height: 1.5em; font-size: 17px; font-style: italic; color: var(--ink-2); }
+  .status { margin: 12px 0 0; min-height: 1.5em; font-size: 1.0625rem; font-style: italic; color: var(--ink-2); }
   .done .status { color: var(--ink); }
   .error .status { color: var(--pencil); }
-  .fine { margin: 4px 0 0; font-size: 14px; color: var(--gray); }
+  .fine { margin: 4px 0 0; font-size: 0.875rem; color: var(--gray); letter-spacing: 0.012em; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
