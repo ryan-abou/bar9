@@ -43,7 +43,8 @@ Sample issues (`sample: true`) are for previewing the layout. They show in
 - Ryan's portfolio (https://ryan-abou.github.io/, repo `ryan-abou/ryan-abou.github.io`)
   has a "Bar 9" section that reads `/bar9/rss.xml` in the browser and lists the
   three newest issues. It expects RSS titles shaped `No. <n>: <title>`, so keep
-  that format in `src/pages/rss.xml.js`.
+  that format in `src/pages/rss.xml.js`. The site itself doesn't link to the feed
+  (Ryan removed the RSS links on 2026-12-09); the file stays only for the portfolio.
 
 ## Email newsletter (Kit)
 
@@ -71,8 +72,9 @@ GitHub Pages by `.github/workflows/deploy.yml`.
   - No pencil notes in the margin (Ryan removed them on 2026-12-09). Don't add
     `<aside class="note">` or `homeNote`.
   - A pull quote: a blockquote whose last paragraph is the attribution.
-- `src/data/plan.ts`: the topic plan. The home page and the end of each issue
-  show the next unwritten one ("Next, in May 2027: ...").
+- `src/data/plan.ts`: the topic plan, for us only. The site never names the next
+  topic: the home page and the end of each issue just say "Coming soon" (Ryan,
+  2026-12-09, to stay flexible). The email ends with the next date, not a topic.
 - `src/components/PianoGlassPanel.astro`: the PianoGlass part, in the app's
   colors. This is the only place the app's look appears.
 - Images go in `public/images/` and must be public domain or ours. Record the
@@ -97,7 +99,7 @@ Write like Ryan talks, not like a template.
 - No forced symmetry: don't squeeze sections into matching three-bullet lists
   or "Bold word: explanation" templates. The PianoGlass part is paragraphs,
   not a list.
-- Microcopy sounds like a person ("there's an RSS feed if you use a reader"),
+- Microcopy sounds like a person ("Get it by email"),
   never like a company ("Subscribe for the latest updates"). Don't promise an
   email list that doesn't exist.
 - No meta lines about the design ("this part uses the app's colors").
