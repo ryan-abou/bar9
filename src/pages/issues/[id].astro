@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PianoGlassPanel from '../../components/PianoGlassPanel.astro';
 import Signup from '../../components/Signup.astro';
 import { getIssues, readingTime, type Issue } from '../../lib/issues';
-import { url, formatDate } from '../../site';
+import { url, formatDate, nextIssueDay } from '../../site';
 
 export async function getStaticPaths() {
   const issues = await getIssues();
@@ -111,7 +111,7 @@ const tag = data.sample ? ' · sample' : data.status === 'draft' ? ' · draft' :
           ) : (
             <>
               <span class="label">Next</span>
-              <span>Coming soon</span>
+              <span>Coming {nextIssueDay(data.date)}</span>
             </>
           )}
         </div>

@@ -73,8 +73,8 @@ GitHub Pages by `.github/workflows/deploy.yml`.
     `<aside class="note">` or `homeNote`.
   - A pull quote: a blockquote whose last paragraph is the attribution.
 - `src/data/plan.ts`: the topic plan, for us only. The site never names the next
-  topic: the home page and the end of each issue just say "Coming soon" (Ryan,
-  2026-12-09, to stay flexible). The email ends with the next date, not a topic.
+  topic: the home page and the end of each issue just say "Coming Jan 9", the 9th
+  of the month after the newest issue (Ryan, 2026-12-09, to stay flexible). The email ends with the next date, not a topic.
 - `src/components/PianoGlassPanel.astro`: the PianoGlass part, in the app's
   colors. This is the only place the app's look appears.
 - Images go in `public/images/` and must be public domain or ours. Record the
