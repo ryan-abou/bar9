@@ -68,9 +68,8 @@ GitHub Pages by `.github/workflows/deploy.yml`.
   the title, date, dek, `status` (draft or published), the PianoGlass part
   (`pianoglass:`), the image and the sources. The body is the story.
   - `## Heading` sections get their bar-style numbers automatically.
-  - Pencil notes in the margin: put `<aside class="note">text</aside>` on its
-    own line, followed by a blank line, right before the paragraph it belongs to.
-    Keep them short (a few words per line).
+  - No pencil notes in the margin (Ryan removed them on 2026-12-09). Don't add
+    `<aside class="note">` or `homeNote`.
   - A pull quote: a blockquote whose last paragraph is the attribution.
 - `src/data/plan.ts`: the topic plan. The home page and the end of each issue
   show the next unwritten one ("Next, in May 2027: ...").
@@ -109,10 +108,10 @@ Write like Ryan talks, not like a template.
 
 Direction A, "marked score": warm manuscript paper (`#f6f3ec`) and charcoal
 ink (`#24211d`), never pure white or black. Libre Caslon Display for headings,
-Literata for reading text, red pencil notes in the left margin, and the issue
+Literata for reading text, and the issue
 list drawn as bars on a staff. Reading comfort comes first: about 70 characters
 a line and a line height around 1.7. Useful small details stay: dates, reading
-time, margin notes, quiet underline hovers.
+time, quiet underline hovers.
 Design canvas (the site has moved past it; the site is the source of truth):
 https://claude.ai/artifact/RCwCBPp6utmdUNq5ankkfG
 
@@ -122,14 +121,13 @@ single colored words in headlines, no card grids of label + heading + grey blurb
 no tag pills, no stock fade-in on everything, no clever filler copy. The pencil
 and the staff carry the look; everything else stays plain.
 
-Red pencil (`--pencil`) is only for hand-made marks: the logo circle, margin
-notes, the circled bar 9 on the staff, the newest issue's number, and the
+Red pencil (`--pencil`) is only for hand-made marks: the logo circle, the circled bar 9 on the staff, the newest issue's number, and the
 current section in the contents list. Never use it for buttons or links.
 
 The page is framed like a sheet of music: a full-width staff under the header
 (measure 9 circled) and the same staff ending in a final double barline above
-the footer. Wide screens use the margins on purpose: issue pages have pencil
-notes on the left and a sticky "In this issue" list on the right; the home page
+the footer. Wide screens use the margins on purpose: issue pages have a sticky
+"In this issue" list on the right; the home page
 puts the newest issue beside the full list. The text column itself stays about
 680px so lines stay readable.
 

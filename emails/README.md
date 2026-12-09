@@ -19,7 +19,6 @@ On the 9th of the month, right after the issue is published (status
 
 ## How the email differs from the page
 
-- Margin notes don't work in email. Fold the useful ones into the text or drop them.
 - No images except the issue's one photo, if it has one.
 - Start with one or two lines from Ryan, then the story, then the PianoGlass part.
 - End with the link to the issue on the site (sources live there).
