@@ -3,7 +3,7 @@ bar: 1
 title: The bar I kept messing up
 date: 2026-12-09
 dek: I'd get through the first eight bars of a song, fall apart at bar 9 and start over from the top. The app I'm building saved every one of those runs, so I went back and counted.
-status: draft
+status: published
 pianoglass:
   month: November and December 2026
   body:
