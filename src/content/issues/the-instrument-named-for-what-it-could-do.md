@@ -4,7 +4,6 @@ title: The instrument named for what it could do
 date: 2027-01-09
 dek: Around 1700, an instrument keeper in Florence built a keyboard you could play quietly or loudly just by changing how hard you pressed. We still call it by that trick.
 status: draft
-homeNote: "p = piano, soft\nf = forte, loud"
 imageNeeded: Cristofori's 1720 piano, from The Met's open-access collection (public domain)
 pianoglass:
   month: November 2026
@@ -23,9 +22,6 @@ sources:
 
 ## A harpsichord can't whisper
 
-<aside class="note">pluck = same volume,
-every time</aside>
-
 Before the piano, the keyboard most people played was the harpsichord. Press a
 harpsichord key and a small quill plucks the string. It doesn't matter much how
 hard you press. The pluck comes out about the same, so every note does too.
@@ -40,16 +36,10 @@ Medici in Florence. Around 1700 he built a keyboard where each key threw a small
 hammer at the string instead of plucking it. Press lightly and the hammer moves
 slowly, and you get a soft note. Press hard and it's loud.
 
-<aside class="note">the hammer "escapes"
-the string</aside>
-
 The tricky part was getting the hammer back out of the way. If it stayed against
 the string, it would kill the sound right away. Cristofori's fix, the
 escapement, lets the hammer fly free just before it hits, so it bounces off and
 the string keeps ringing. Pianos still work this way.
-
-<aside class="note">p = piano, soft
-f = forte, loud</aside>
 
 > "gravicembalo col piano e forte"
 >
@@ -63,17 +53,10 @@ and loud. People shortened that to *pianoforte*, and then just *piano*. So the
 word we use means "soft," which is half of the one thing a harpsichord couldn't
 do.
 
-<aside class="note">1720 New York
-1722 Rome
-1726 Leipzig</aside>
-
 Three of Cristofori's pianos still exist. They're dated 1720, 1722 and 1726, and
 they're in New York, Rome and Leipzig.
 
 ## From hammer to number
-
-<aside class="note">1 = barely touched
-127 = as hard as it goes</aside>
 
 A digital keyboard has the same job Cristofori's hammer had. It has to notice
 how hard you played. When it sends a note over MIDI, the message includes a
