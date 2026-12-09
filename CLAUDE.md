@@ -16,9 +16,11 @@ Evans, Frank Chimero): one sentence saying who Ryan is and what the site is,
 the newest issue, then a plain list of every issue (number, title, date), then
 "Why it's called Bar 9". The newest issue's number gets the pencil circle.
 
-Sample issues (`sample: true`) are for previewing the layout. They show in
-`npm run dev` only and must be deleted before launch:
-`src/content/issues/sample-*.md`.
+Sample issues (`sample: true`) were for previewing the layout. They now live in
+`samples/` (ignored by git, moved out on 2026-12-09) so the preview matches the
+live site; copy one back into `src/content/issues/` to use it. Previous and Next
+links only point at published issues, and the home page features the newest
+issue dated today or earlier.
 
 1. **The story** (about 1,000 to 1,500 words). One piece of piano history or
    practice, told properly, with sources. Each story connects to a PianoGlass

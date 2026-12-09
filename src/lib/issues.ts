@@ -10,6 +10,17 @@ export async function getIssues(): Promise<Issue[]> {
   return all.sort((a, b) => a.data.bar - b.data.bar);
 }
 
+/** Only issues that are really out, even in dev: for the Previous and Next links. */
+export function isOut(issue: Issue): boolean {
+  return issue.data.status === 'published' && !issue.data.sample;
+}
+
+/** The newest issue dated today or earlier, so a draft for next month doesn't take the top spot. */
+export function newest(issues: Issue[]): Issue | undefined {
+  const now = Date.now();
+  return issues.filter((i) => i.data.date.getTime() <= now).at(-1) ?? issues.at(-1);
+}
+
 /** The story's first paragraph as plain text, for the home page. */
 export function opening(issue: Issue): string {
   const blocks = (issue.body ?? '')

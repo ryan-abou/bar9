@@ -1,5 +1,6 @@
 # Test issues for previewing the layout locally. Never published.
 src/content/issues/sample-*.md
+samples/
 
 node_modules/
 dist/

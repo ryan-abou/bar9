@@ -2,12 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PencilCircle from '../components/PencilCircle.astro';
 import Signup from '../components/Signup.astro';
-import { getIssues, readingTime, opening } from '../lib/issues';
+import { getIssues, readingTime, opening, newest } from '../lib/issues';
 import { plan } from '../data/plan';
 import { SITE, url, formatDate, formatShortDate, nextIssueDay } from '../site';
 
 const issues = await getIssues();
-const latest = issues.at(-1);
+const latest = newest(issues);
 const newestFirst = issues.slice().reverse();
 
 function tag(i: (typeof issues)[number]) {
