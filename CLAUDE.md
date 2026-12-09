@@ -79,6 +79,11 @@ GitHub Pages by `.github/workflows/deploy.yml`.
   credit in the front matter.
 - Clips go on YouTube; put the video ID in `pianoglass.youtube`. Never commit
   video files.
+- Or use a picture from the headset instead of a clip: `pianoglass.image`
+  (src under `public/images/`, alt, optional caption). Frames from the headset's
+  VideoShots work well (ffmpeg). No developer panels in the picture.
+- The falling notes at the top of the PianoGlass card are bar 9 of Midnight in
+  Mondstadt, typed in `PianoGlassPanel.astro`.
 
 ## Voice
 

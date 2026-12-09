@@ -1,27 +1,47 @@
 ---
 // "This month in PianoGlass": the one part of the blog drawn in the app's own colors.
-import { SITE } from '../site';
+import { SITE, url } from '../site';
 interface Props {
   month: string;
   body: string[];
+  image?: { src: string; alt: string; caption?: string };
   youtube?: string;
   clipNeeded?: string;
   next?: string;
 }
-const { month, body, youtube, clipNeeded, next } = Astro.props;
+const { month, body, image, youtube, clipNeeded, next } = Astro.props;
 
-// A short strip of the note highway: left hand in sand, right hand in blue.
-const n = 14;
-const w = 100 / n;
-const lit: Record<number, string> = { 3: 'var(--pg-left)', 10: 'var(--pg-right)' };
-const whites = Array.from({ length: n }, (_, i) => lit[i] ?? 'var(--pg-key)');
-const blacks: number[] = [];
-for (let o = 0; o < 2; o++) for (const p of [0, 1, 3, 4, 5]) blacks.push(((o * 7 + p + 1) * w - 1.8));
-const note = (k: number, top: number, h: number, color: string) => ({ left: k * w + 0.5, width: w - 1, top, h, color });
-const notes = [
-  note(1, 0, 40, 'var(--pg-left)'), note(3, 40, 52, 'var(--pg-left)'), note(5, 10, 46, 'var(--pg-left)'),
-  note(8, 0, 30, 'var(--pg-right)'), note(9, 60, 20, 'var(--pg-right)'), note(10, 46, 46, 'var(--pg-right)'), note(12, 16, 50, 'var(--pg-right)'),
+// A short strip of the note highway: bar 9 of Midnight in Mondstadt (the bar from issue No. 1),
+// left hand in sand, right hand in blue. Keys F3 to C6; the first beat's two keys are lit.
+const L = 'var(--pg-left)';
+const R = 'var(--pg-right)';
+// [MIDI note, start beat, length in beats, hand]
+const bar9: [number, number, number, string][] = [
+  [53, 0, 0.5, L], [81, 0, 1, R], [63, 0.5, 0.5, L],
+  [69, 1, 0.5, L], [82, 1, 1, R], [63, 1.5, 0.5, L],
+  [69, 2, 0.5, L], [84, 2, 1, R],
 ];
+const lo = 53;
+const hi = 84;
+const isBlack = (p: number) => [1, 3, 6, 8, 10].includes(p % 12);
+const range = Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+const whitePitches = range.filter((p) => !isBlack(p));
+const slot = new Map(whitePitches.map((p, i) => [p, i]));
+const w = 100 / whitePitches.length;
+const bw = w * 0.62;
+const blackLeft = (p: number) => (slot.get(p - 1)! + 1) * w - bw / 2;
+const lit = new Map(bar9.filter(([, start]) => start === 0).map(([p, , , color]) => [p, color]));
+const whites = whitePitches.map((p) => lit.get(p) ?? 'var(--pg-key)');
+const blacks = range.filter(isBlack).map(blackLeft);
+// The notes area is 92px tall and its bottom edge is where the keys are hit.
+const beat = 29;
+const notes = bar9.map(([p, start, len, color]) => ({
+  left: isBlack(p) ? blackLeft(p) : slot.get(p)! * w + 0.4,
+  width: isBlack(p) ? bw : w - 0.8,
+  top: 92 - (start + len) * beat,
+  h: len * beat - 3,
+  color,
+}));
 ---
 <div class="clipped">
 <!-- The card slides between the clip's loops: the inner loop sits behind the card, the outer loop in front. -->
@@ -41,13 +61,18 @@ const notes = [
     </div>
     <div class="keys">
       {whites.map((fill) => <span class="white" style={`background:${fill}`} />)}
-      {blacks.map((left) => <span class="black" style={`left:${left}%`} />)}
+      {blacks.map((left) => <span class="black" style={`left:${left}%;width:${bw}%`} />)}
     </div>
   </div>
   <div class="body">
     <h2 id="pg-h">Meanwhile, in PianoGlass <span class="when">{month}</span></h2>
     {body.map((para) => <p>{para}</p>)}
-    {youtube ? (
+    {image ? (
+      <figure class="shot">
+        <img src={url(image.src)} alt={image.alt} loading="lazy" width="1600" height="900" />
+        {image.caption && <figcaption>{image.caption}</figcaption>}
+      </figure>
+    ) : youtube ? (
       <div class="clip">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${youtube}`}
@@ -122,6 +147,9 @@ const notes = [
   p { margin: 0; font-size: 19px; line-height: 1.6; font-weight: 300; color: var(--pg-ink-2); }
   .clip { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #12171c; border: 1px solid rgba(255, 255, 255, 0.1); }
   .clip iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .shot { margin: 0; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); }
+  .shot figcaption { margin-top: 8px; font-size: 15px; color: var(--pg-muted); }
   .placeholder-dark { display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; font-size: 15px; color: var(--pg-muted); }
   .next { font-size: 17px; color: var(--pg-muted); }
   .try {
