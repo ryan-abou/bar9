@@ -210,7 +210,7 @@ figcaption { margin-top: 12px; font-style: italic; font-size: 16px; color: var(-
   .prose .note { float: none; width: auto; margin: 0 0 10px; padding: 0; }
 }
 
-/* The per-bar chart in an issue: bars 1-8 in gray, the part that falls apart in ink. No labels or caption (Ryan, 2026-12-09). */
+/* The per-bar chart in an issue: bars 1-8 in gray, the part that went wrong in ink. No labels or caption (Ryan, 2026-12-09). */
 .chart { margin: 32px 0; }
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart .grid { stroke: var(--rule); stroke-width: 1; }

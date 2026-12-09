@@ -2,7 +2,7 @@
 bar: 1
 title: The bar I kept messing up
 date: 2026-12-09
-dek: I'd get through the first eight bars of a song, fall apart at bar 9 and start over from the top. The app I'm building saved every one of those runs, so I went back and counted.
+dek: I'd get through the first eight bars of a song, mess up bar 9 and start over from the top. The app I'm building saved every one of those runs, so I went back and counted.
 status: published
 pianoglass:
   month: November and December 2026
@@ -21,7 +21,7 @@ sources:
 ## Bars 1 to 8 were fine
 
 The song I've been learning is Midnight in Mondstadt. I'd start it, get through
-the first eight bars, and fall apart at bar 9. Then I'd go back to the top and
+the first eight bars, and mess up bar 9. Then I'd go back to the top and
 try again.
 
 I didn't think much of it until I looked at the numbers. PianoGlass saves every
