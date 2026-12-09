@@ -19,6 +19,10 @@ On the 9th of the month, right after the issue is published (status
 
 ## How the email differs from the page
 
+- Keep it short, about 100 words: a hook, one surprising fact, the link, a
+  question to reply to, the next date. The full story, chart and pictures stay on
+  the site, so people click through (Ryan, 2026-12-09).
+
 - No images except the issue's one photo, if it has one.
 - Start with one or two lines from Ryan, then the story, then the PianoGlass part.
 - End with the link to the issue on the site (sources live there).
