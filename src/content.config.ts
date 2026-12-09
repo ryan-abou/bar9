@@ -23,6 +23,8 @@ const issues = defineCollection({
       month: z.string(),
       // Paragraphs, written as prose rather than a list.
       body: z.array(z.string()).min(1),
+      // A picture from the headset. Shown in place of a clip; src is under public/.
+      image: z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() }).optional(),
       youtube: z.string().optional(),
       clipNeeded: z.string().optional(),
       next: z.string().optional(),

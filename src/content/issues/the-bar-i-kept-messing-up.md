@@ -9,7 +9,10 @@ pianoglass:
   body:
     - "Most of the last two weeks went into how the app looks. Every menu is glass now: the song panel, the song list, Settings, the results card and the countdown when you come back from a pause. The glass can show a blurred picture of your real room behind it, from the headset's camera, so it looks like it's actually sitting in the room. There's a light version for bright rooms and a dark one for dim rooms, and Auto picks for you."
     - "Settings has tabs now, and you can pick your own note colors from a color ring. There's also a short setup the first time you open the app, and you can choose to play without a piano plugged in. Before that, in late November, I fixed up the count-in. It counts whole beats now, and if you pause, the song rewinds a little and counts you back in."
-  clipNeeded: the results card saying "Bar 9 needs work", then pressing "Loop bar 9", filmed through the headset in the new glass
+  image:
+    src: /images/no1-bar-9-needs-work.jpg
+    alt: "The PianoGlass results card floating over my piano after a run of Ode to Joy. It says 69%, then \"Bar 9 needs work\" with a button to loop bars 8 to 10."
+    caption: Through the headset on December 5, after a run of Ode to Joy.
   next: a short tutorial for people trying it for the first time.
 sources:
   - "Robert A. Duke, Amy L. Simmons and Carla Davis Cash, “It's not how much; it's how: Characteristics of practice behavior and retention of performance skills,” <i>Journal of Research in Music Education</i> 56, no. 4 (2009): 310–321."
@@ -67,8 +70,8 @@ same mistakes in the same bars.
 
 When you finish a song in PianoGlass, it goes through what you played bar by
 bar. If one went badly, the results card says something like "Bar 9 needs
-work," and the button under it says "Loop bar 9." Press it and the song plays
-just that bar over and over (plus a bar next to it, if that one was shaky too).
+work," with a loop button under it. Press it and the song plays just that bar
+over and over, plus the bars around it if those were shaky too.
 
 Once I saw the numbers, that's what I did. The app saved 16 runs of me looping
 bars 9 to 12.
