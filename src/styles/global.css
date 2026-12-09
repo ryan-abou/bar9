@@ -132,9 +132,7 @@ h1.title { margin: 0; font-family: var(--display); font-size: clamp(42px, 6vw, 6
 .muted { color: var(--gray); }
 
 /* Issue body: h2s get a bar number above them, like measure numbers. */
-.prose { counter-reset: bar; }
-.prose h2 { counter-increment: bar; margin: 48px 0 14px; font-family: var(--display); font-size: 34px; line-height: 1.15; font-weight: 400; }
-.prose h2::before { content: counter(bar); display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 16px; font-style: italic; color: var(--gray); }
+.prose h2 { margin: 48px 0 14px; font-family: var(--display); font-size: 34px; line-height: 1.15; font-weight: 400; }
 .prose p { margin: 0 0 24px; font-size: 20px; line-height: 1.72; }
 .prose > p:first-of-type::first-letter {
   float: left;

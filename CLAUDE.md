@@ -67,7 +67,7 @@ GitHub Pages by `.github/workflows/deploy.yml`.
 - `src/content/issues/<slug>.md`: one file per issue. The front matter holds
   the title, date, dek, `status` (draft or published), the PianoGlass part
   (`pianoglass:`), the image and the sources. The body is the story.
-  - `## Heading` sections get their bar-style numbers automatically.
+  - `## Heading` sections have no numbers (removed 2026-12-09).
   - No pencil notes in the margin (Ryan removed them on 2026-12-09). Don't add
     `<aside class="note">` or `homeNote`.
   - A pull quote: a blockquote whose last paragraph is the attribution.
