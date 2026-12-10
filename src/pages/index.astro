@@ -57,8 +57,13 @@ function tag(i: (typeof issues)[number]) {
             </span>
           </li>
         ))}
+        {latest && (
+          <li class="upcoming">
+            <span class="no">{Math.max(...issues.map((i) => i.data.bar)) + 1}</span>
+            <span class="entry"><span class="next">Coming {nextIssueDay(latest.data.date)}</span></span>
+          </li>
+        )}
       </ol>
-      {latest && <p class="next">Coming {nextIssueDay(latest.data.date)}.</p>}
     </section>
   </div>
 
@@ -104,7 +109,8 @@ function tag(i: (typeof issues)[number]) {
   .entry a { text-decoration: none; font-size: 1.125rem; line-height: 1.35; }
   .entry a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
   .date { font-size: 0.875rem; color: var(--gray); letter-spacing: 0.012em; }
-  .next { margin: 14px 0 0; font-size: 0.9375rem; color: var(--gray); font-style: italic; }
+  /* The next issue gets its own row with its number, like the ones above it, but in gray: it isn't out yet. */
+  .next { font-size: 1.125rem; line-height: 1.35; color: var(--gray); font-style: italic; }
 
   .home-signup { padding-top: 56px; }
   .home-signup > :global(.signup) { max-width: 820px; }
